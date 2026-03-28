@@ -1,0 +1,19 @@
+## Proje Mimarisi — Kesinlikle Uyulması Gereken Kurallar
+
+### DOKUNULMAZ dosyalar ve tablolar:
+- supabase/functions/sync-orders/ içindeki hiçbir dosyaya dokunma
+- supabase/functions/sync-settlements/ içindeki hiçbir dosyaya dokunma
+- public.orders tablosuna hiçbir zaman INSERT/UPDATE/DELETE yapma
+- public.order_items tablosuna hiçbir zaman INSERT/UPDATE/DELETE yapma
+- public.settlements tablosuna hiçbir zaman INSERT/UPDATE/DELETE yapma
+
+### Mimari kurallar:
+- Tüm hesaplamalı tablolar analytics schema'sında olmalı
+- analytics schema'daki tablolara sadece service_role ile yazılır
+- Yeni Edge Function'lar sadece public tablolardan SELECT yapar, asla INSERT/UPDATE yapmaz
+- Her yeni hesaplama için ayrı tablo ve ayrı Edge Function oluştur
+
+### Mevcut yapı:
+- Ham veri: public.orders, public.order_items, public.settlements (sync fonksiyonları yazar)
+- Hesaplamalar: analytics.cargo_calculations, analytics.profit_calculations, analytics.kpi_summary
+- Trigger'lar SQL seviyesinde tanımlanır, fonksiyon içine yazılmaz
